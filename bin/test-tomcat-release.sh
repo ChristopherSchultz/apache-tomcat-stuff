@@ -139,9 +139,11 @@ OSSLSIGNCODE=$( command -v osslsigncode )
 OSSLSIGNCODE_OPTS="${OSSLSIGNCODE_OPTS:--CAfile /etc/ssl/certs/ca-certificates.crt -untrusted /etc/ssl/certs/ca-certificates.crt}"
 
 if [ "dev" = "${RELEASE_TYPE}" ] ; then
-  BASE_URL="https://dist.apache.org/repos/dist/dev/tomcat/tomcat-${TOMCAT_MAJOR_VERSION}/v${TOMCAT_VERSION}"
+  TOP_LEVEL_URL="https://dist.apache.org/repos/dist/dev/tomcat"
+  BASE_URL="${TOP_LEVEL_URL}/tomcat-${TOMCAT_MAJOR_VERSION}/v${TOMCAT_VERSION}"
 else
-  BASE_URL="https://archive.apache.org/dist/tomcat/tomcat-${TOMCAT_MAJOR_VERSION}/v${TOMCAT_VERSION}"
+  TOP_LEVEL_URL="https://archive.apache.org/dist/tomcat"
+  BASE_URL="${TOP_LEVEL_URL}/tomcat-${TOMCAT_MAJOR_VERSION}/v${TOMCAT_VERSION}"
 fi
 
 BASE_BINARY_URL="${BASE_URL}/bin"
@@ -197,8 +199,8 @@ build_java_version_number=$( echo $build_java_version_number | sed -e 's/[^0-9]/
 
 #if [ ! -f KEYS ] ; then
   # Fetch KEYS file
-  echo "Downloading KEYS from ${BASE_URL}/KEYS..."
-  curl -\#O "${BASE_URL}/KEYS"
+  echo "Downloading KEYS from ${TOP_LEVEL_URL}/tomcat-${TOMCAT_MAJOR_VERSION}/KEYS..."
+  curl -\#O "${TOP_LEVEL_URL}/tomcat-${TOMCAT_MAJOR_VERSION}/KEYS"
 
   echo "Building local keyring..."
   gpg --import --no-default-keyring --primary-keyring ./apache-keys < KEYS > /dev/null 2>&1
