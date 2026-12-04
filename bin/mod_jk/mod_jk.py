@@ -156,7 +156,8 @@ def update(servers, balancers, workers, attributes) :
         url = protocol + server + jk_status_path;
 
         headers = { 'User-Agent' : 'mod_jk.py / Python-requests',
-                    'Connection' : 'keepalive' }
+                    'Connection' : 'keepalive',
+                    'X-API-Client' : 'true' }
 
         if not balancers:
             print('*** No balancers defined; doing nothing - TODO: detect balancers')
@@ -223,6 +224,8 @@ username=''
 password=''
 skip_hostname_verification = False
 ignore_cert_checks = False
+
+print("Using python " + sys.version)
 
 attribute_map = {
                   'state'      : None,
